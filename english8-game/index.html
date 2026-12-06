@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script src="/gate.js?v=3"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>英语闯关 · 八年级上（单词·短语·语法）</title>
+<link rel="icon" href="data:,">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    min-height:100vh;
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:#0b1220;
+    background-image:
+      radial-gradient(900px 500px at 50% -12%, rgba(34,211,238,.16), transparent 62%),
+      radial-gradient(600px 380px at 92% 108%, rgba(99,102,241,.12), transparent 60%);
+    color:#e8eefc;
+  }
+  #app { max-width:560px; margin:0 auto; padding:0 14px 40px; }
+  .topbar {
+    position:sticky; top:0; z-index:20; display:flex; align-items:center; gap:8px;
+    padding:12px 0 10px; background:linear-gradient(180deg,#0b1220 72%,rgba(11,18,32,0));
+  }
+  .topbar .back {
+    width:38px; height:38px; flex:none; border-radius:11px; cursor:pointer;
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+    color:#cbd5e1; font-size:18px;
+  }
+  .topbar .title { flex:1; font-size:16px; font-weight:800; }
+  .chip {
+    font-size:12px; font-weight:800; padding:6px 11px; border-radius:999px;
+    background:rgba(250,204,21,.13); border:1px solid rgba(250,204,21,.35); color:#fde68a;
+    white-space:nowrap;
+  }
+  .chip.streak { background:rgba(239,68,68,.13); border-color:rgba(239,68,68,.35); color:#fca5a5; }
+  .panel { display:none; }
+  .panel.active { display:block; animation:fade .25s ease; }
+  @keyframes fade { from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none} }
+
+  /* 首页 */
+  .hero { text-align:center; padding:22px 12px 16px; border-radius:18px;
+    background:linear-gradient(160deg,rgba(34,211,238,.12),rgba(99,102,241,.10));
+    border:1px solid rgba(255,255,255,.09); }
+  .hero h1 { font-size:25px; font-weight:900; letter-spacing:2px;
+    background:linear-gradient(120deg,#a5f3fc,#22d3ee,#818cf8);
+    -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero p { font-size:12px; color:#94a3b8; margin-top:8px; letter-spacing:1px; line-height:1.7; }
+  .sec-title { font-size:13px; font-weight:800; color:#67e8f9; margin:18px 2px 4px; letter-spacing:.5px; }
+  .unit-grid { display:grid; gap:10px; margin-top:8px; }
+  .unit-card {
+    display:flex; align-items:center; gap:12px; width:100%; text-align:left; cursor:pointer;
+    background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.10);
+    border-radius:14px; padding:13px 14px; color:inherit; font:inherit;
+  }
+  .unit-card:active { transform:scale(.985); }
+  .unit-card .no {
+    flex:none; width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+    font-size:14px; font-weight:900; background:rgba(34,211,238,.16); color:#67e8f9;
+  }
+  .unit-card.special .no { background:rgba(250,204,21,.16); color:#fde68a; }
+  .unit-card.exam .no { background:rgba(244,114,182,.16); color:#f9a8d4; }
+  .unit-card .info { flex:1; min-width:0; }
+  .unit-card .en { font-size:14px; font-weight:800; }
+  .unit-card .cn { font-size:11px; color:#94a3b8; margin-top:3px; }
+  .unit-card .meta { flex:none; font-size:11px; color:#67e8f9; font-weight:700; }
+
+  /* 答题 */
+  .q-top { display:flex; align-items:center; gap:8px; margin:6px 0 0; font-size:12px; color:#94a3b8; flex-wrap:wrap; }
+  .q-prog { font-weight:800; color:#67e8f9; }
+  .q-bar { flex:1; height:6px; border-radius:3px; background:rgba(255,255,255,.08); overflow:hidden; min-width:60px; }
+  .q-bar i { display:block; height:100%; background:linear-gradient(90deg,#22d3ee,#818cf8); transition:width .25s; }
+  .tag {
+    font-size:10px; font-weight:800; padding:3px 9px; border-radius:999px;
+    background:rgba(34,211,238,.13); color:#67e8f9; border:1px solid rgba(34,211,238,.32);
+  }
+  .tag.boss { background:rgba(250,204,21,.15); color:#fde68a; border-color:rgba(250,204,21,.35); }
+  .stem {
+    margin-top:14px; padding:14px 15px; border-radius:14px; font-size:18px; font-weight:700; line-height:1.75;
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.09); min-height:64px;
+  }
+  .stem b { color:#fde68a; }
+  .stem .blank { color:#f472b6; font-weight:900; letter-spacing:1px; }
+  .sub { font-size:12px; color:#94a3b8; margin-top:9px; line-height:1.7; }
+  .opts { display:grid; gap:10px; margin-top:12px; }
+  .opt {
+    width:100%; text-align:left; padding:13px 14px; border-radius:12px; cursor:pointer;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12);
+    color:#e8eefc; font-size:15px; line-height:1.6; font-family:inherit;
+  }
+  .opt:active { transform:scale(.99); }
+  .opt.ok { background:rgba(34,197,94,.16); border-color:#22c55e; color:#bbf7d0; }
+  .opt.bad { background:rgba(239,68,68,.16); border-color:#ef4444; color:#fecaca; }
+  .exp {
+    margin-top:12px; padding:12px 14px; border-radius:12px; font-size:13px; line-height:1.85;
+    background:rgba(250,204,21,.07); border:1px solid rgba(250,204,21,.25); display:none;
+  }
+  .exp.show { display:block; }
+  .exp b { color:#fde68a; }
+  .btn {
+    width:100%; padding:14px; border-radius:13px; border:1px solid rgba(255,255,255,.14); cursor:pointer;
+    background:rgba(255,255,255,.06); color:#e8eefc; font-size:15px; font-weight:800; font-family:inherit; margin-top:12px;
+  }
+  .btn.primary { background:linear-gradient(135deg,#0891b2,#0369a1); border-color:#22d3ee; }
+  .btn:active { transform:scale(.985); }
+  .speak-btn {
+    display:none; margin-top:10px; padding:9px 14px; border-radius:999px; cursor:pointer;
+    background:rgba(34,211,238,.14); border:1px solid rgba(34,211,238,.35); color:#a5f3fc;
+    font-size:13px; font-weight:800; font-family:inherit;
+  }
+  .speak-btn.show { display:inline-block; }
+
+  /* 结算 */
+  .res { text-align:center; padding:28px 16px; border-radius:18px; margin-top:12px;
+    background:linear-gradient(160deg,rgba(34,211,238,.10),rgba(99,102,241,.08));
+    border:1px solid rgba(255,255,255,.10); }
+  .res .big { font-size:38px; font-weight:900; color:#67e8f9; }
+  .res .line { font-size:14px; color:#cbd5e1; margin-top:10px; }
+  .res .line b { color:#4ade80; font-size:22px; }
+  .res .sub2 { font-size:12px; color:#94a3b8; margin-top:8px; }
+  .res .btns { display:flex; gap:10px; margin-top:16px; }
+  .res .btns .btn { margin-top:0; }
+  .toast {
+    position:fixed; left:50%; top:13%; transform:translateX(-50%); z-index:99;
+    background:rgba(15,23,42,.95); border:1px solid rgba(34,211,238,.5); color:#fff;
+    padding:11px 18px; border-radius:12px; font-size:13px; max-width:84vw; text-align:center;
+    opacity:0; pointer-events:none; transition:opacity .3s;
+  }
+  .toast.on { opacity:1; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="topbar">
+    <button class="back" id="btnBack">‹</button>
+    <div class="title" id="hdrTitle">英语闯关 · 八年级上</div>
+    <span class="chip" id="chipCoins">⭐ 0</span>
+    <span class="chip streak" id="chipStreak">🔥 0</span>
+  </div>
+
+  <section class="panel active" id="panelHome">
+    <div class="hero">
+      <h1>英语闯关 · 八年级上</h1>
+      <p>广州初二上学期 · 单词 / 短语 / 语法 三线并进<br>每局 10 题 · 答对赚星币 · 语音跟读</p>
+    </div>
+    <div class="sec-title">📚 课本单元（沪教牛津版 八上）</div>
+    <div class="unit-grid" id="unitList"></div>
+    <div class="sec-title">🎯 专项特训</div>
+    <div class="unit-grid" id="specialList"></div>
+  </section>
+
+  <section class="panel" id="panelPlay">
+    <div class="q-top">
+      <span class="q-prog" id="qProg">1 / 10</span>
+      <span class="q-bar"><i id="qBarFill" style="width:0%"></i></span>
+      <span class="tag" id="qTag">—</span>
+    </div>
+    <div class="stem" id="qStem"></div>
+    <div class="sub" id="qSub"></div>
+    <button class="speak-btn" id="speakBtn">🔊 再听一遍</button>
+    <div class="opts" id="qOpts"></div>
+    <div class="exp" id="qExp"></div>
+    <button class="btn primary" id="btnNext" style="display:none">下一题</button>
+  </section>
+
+  <section class="panel" id="panelResult">
+    <div class="res">
+      <div class="big" id="resIcon">🎉</div>
+      <div class="line">答对 <b id="resCorrect">0</b> / <span id="resTotal">10</span></div>
+      <div class="sub2" id="resSub"></div>
+      <div class="btns">
+        <button class="btn" id="btnAgain">再来一局</button>
+        <button class="btn primary" id="btnHome">换个单元</button>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   数据区：UNITS（课本单元）/ SPECIAL（专项）/ 题库生成器
+   ============================================================ */
+const UNITS = [
+  {
+    no: 1, tag: 'U1', name: 'Unit 1 Penfriends', cn: '笔友 · 介绍与描述',
+    words: [
+      { w: 'penfriend', cn: '笔友', syl: 'pen-friend', hint: 'pen（笔）+ friend（朋友）' },
+      { w: 'hobby', cn: '业余爱好', syl: 'hob-by' },
+      { w: 'collect', cn: '收集', syl: 'col-lect' },
+      { w: 'stamp', cn: '邮票', syl: 'stamp' },
+      { w: 'describe', cn: '描述', syl: 'de-scribe' },
+      { w: 'appearance', cn: '外貌；外观', syl: 'ap-pear-ance' },
+      { w: 'height', cn: '身高；高度', syl: 'height' },
+      { w: 'slim', cn: '苗条的', syl: 'slim' },
+      { w: 'curly', cn: '卷曲的', syl: 'curl-y' },
+      { w: 'personality', cn: '性格', syl: 'per-son-al-i-ty' },
+      { w: 'outgoing', cn: '外向的', syl: 'out-go-ing' },
+      { w: 'honest', cn: '诚实的', syl: 'hon-est' },
+      { w: 'patient', cn: '有耐心的', syl: 'pa-tient' },
+      { w: 'generous', cn: '慷慨的', syl: 'gen-er-ous' },
+      { w: 'introduce', cn: '介绍', syl: 'in-tro-duce' },
+      { w: 'nationality', cn: '国籍', syl: 'na-tion-al-i-ty' },
+      { w: 'language', cn: '语言', syl: 'lan-guage' },
+      { w: 'probably', cn: '大概；很可能', syl: 'prob-a-bly' }
+    ],
+    forms: [
+      { q: 'He is very ___ (friend) to everyone.', a: 'friendly', distract: ['friend', 'friends', 'friending'], sub: '💡 be + 形容词', exp: 'friend（名词，朋友）→ <b>friendly</b>（形容词，友好的）。be friendly to sb. 对某人友好。', speak: 'He is very friendly to everyone.' },
+      { q: 'She is good at ___ (describe) people.', a: 'describing', distract: ['describe', 'described', 'describes'], sub: '💡 be good at + 动名词', exp: 'be good at 后接动词 -ing 形式：<b>describing</b>。', speak: 'She is good at describing people.' },
+      { q: 'My hobby is ___ (collect) stamps.', a: 'collecting', distract: ['collect', 'collected', 'collects'], sub: '💡 作表语用动名词', exp: 'hobby is collecting stamps —— 爱好是收集邮票，用 <b>collecting</b>。', speak: 'My hobby is collecting stamps.' },
+      { q: 'Tom is the ___ (tall) boy in our class.', a: 'tallest', distract: ['taller', 'tall', 'more tall'], sub: '💡 in + 范围 → 最高级', exp: 'in our class 表范围，用最高级 <b>tallest</b>。', speak: 'Tom is the tallest boy in our class.' }
+    ],
+    phrases: [
+      { q: 'I am interested ___ playing the piano.', a: 'in', distract: ['on', 'at', 'for'], cn: '对…感兴趣', exp: '固定搭配 be interested <b>in</b> doing sth. 对做某事感兴趣。' },
+      { q: 'She is good ___ drawing pictures.', a: 'at', distract: ['in', 'on', 'for'], cn: '擅长', exp: 'be good <b>at</b> sth./doing sth. 擅长做某事。' },
+      { q: 'Please write ___ me soon.', a: 'to', distract: ['for', 'with', 'at'], cn: '给…写信', exp: 'write <b>to</b> sb. = write sb. a letter 给某人写信。' },
+      { q: 'He is fond ___ reading novels.', a: 'of', distract: ['in', 'on', 'at'], cn: '喜欢', exp: 'be fond <b>of</b> sth./doing sth. 喜欢。' },
+      { q: 'I would like to make friends ___ you.', a: 'with', distract: ['to', 'for', 'at'], cn: '与…交朋友', exp: 'make friends <b>with</b> sb. 与某人交朋友（friend 要加 s）。' }
+    ],
+    grammar: [
+      { q: 'My sister ___ long curly hair.', a: 'has', distract: ['have', 'is', 'are'], tip: '主语第三人称单数', exp: 'My sister 是第三人称单数，用 <b>has</b>。have/has 表示"有"。' },
+      { q: '___ is your best friend like? — She is kind and helpful.', a: 'What', distract: ['How', 'Who', 'Where'], tip: '问性格用 What ... like', exp: 'What is sb. like? 问性格/为人；How is sb.? 问身体状况。' },
+      { q: 'He is ___ honest boy. He never tells lies.', a: 'an', distract: ['a', 'the', '/'], tip: 'honest 的 h 不发音', exp: 'honest 读音以元音开头（h 不发音），用 <b>an</b>。' },
+      { q: 'There ___ a pen and two books on the desk.', a: 'is', distract: ['are', 'have', 'has'], tip: 'there be 就近原则', exp: 'there be 句型遵循就近原则：靠近的是 a pen（单数），用 <b>is</b>。' },
+      { q: 'She ___ to school by bike every day.', a: 'goes', distract: ['go', 'going', 'went'], tip: 'every day → 一般现在时', exp: 'every day 表习惯，主语第三人称单数，动词加 -es：<b>goes</b>。' }
+    ]
+  },
+  {
+    no: 2, tag: 'U2', name: 'Unit 2 Daily Life', cn: '日常生活 · 时间与作息',
+    words: [
+      { w: 'routine', cn: '常规；惯例', syl: 'rou-tine' },
+      { w: 'alarm', cn: '闹钟；警报', syl: 'a-larm' },
+      { w: 'breakfast', cn: '早餐', syl: 'break-fast' },
+      { w: 'schedule', cn: '日程安排', syl: 'sched-ule' },
+      { w: 'on time', cn: '准时', syl: 'on time' },
+      { w: 'late', cn: '迟到的；晚的', syl: 'late' },
+      { w: 'usually', cn: '通常', syl: 'u-su-al-ly' },
+      { w: 'seldom', cn: '很少；不常', syl: 'sel-dom' },
+      { w: 'always', cn: '总是', syl: 'al-ways' },
+      { w: 'never', cn: '从不', syl: 'nev-er' },
+      { w: 'chore', cn: '家务活', syl: 'chore' },
+      { w: 'dish', cn: '盘子；菜肴', syl: 'dish' },
+      { w: 'laundry', cn: '要洗的衣物', syl: 'laun-dry' },
+      { w: 'arrange', cn: '安排', syl: 'ar-range' },
+      { w: 'prepare', cn: '准备', syl: 'pre-pare' },
+      { w: 'finish', cn: '完成', syl: 'fin-ish' },
+      { w: 'hurry', cn: '匆忙', syl: 'hur-ry' },
+      { w: 'relax', cn: '放松', syl: 're-lax' }
+    ],
+    forms: [
+      { q: 'He usually ___ (get) up at six o\'clock.', a: 'gets', distract: ['get', 'getting', 'got'], sub: '💡 usually → 一般现在时', exp: 'usually 表习惯，主语 he 第三人称单数 → <b>gets</b>。', speak: 'He usually gets up at six o\'clock.' },
+      { q: 'She ___ (not finish) her homework yet.', a: "hasn't finished", distract: ['didn\'t finish', 'doesn\'t finish', 'isn\'t finishing'], sub: '💡 yet → 现在完成时', exp: 'yet 常用于现在完成时否定句：<b>hasn\'t finished</b>。', speak: "She hasn't finished her homework yet." },
+      { q: 'I am busy ___ (prepare) for the exam.', a: 'preparing', distract: ['prepare', 'prepared', 'prepares'], sub: '💡 be busy + doing', exp: 'be busy <b>doing</b> sth. 忙于做某事。', speak: 'I am busy preparing for the exam.' },
+      { q: 'It\'s time ___ (go) to bed.', a: 'to go', distract: ['go', 'going', 'went'], sub: '💡 It\'s time to do', exp: 'It\'s time <b>to do</b> sth. 是时候做某事了。', speak: "It's time to go to bed." }
+    ],
+    phrases: [
+      { q: 'I get up ___ half past six.', a: 'at', distract: ['in', 'on', 'for'], cn: '在几点钟', exp: '具体时刻前用 <b>at</b>：at half past six。' },
+      { q: 'We have no classes ___ Sunday.', a: 'on', distract: ['in', 'at', 'for'], cn: '在星期几', exp: '星期、具体某天前用 <b>on</b>：on Sunday。' },
+      { q: 'He is often late ___ school.', a: 'for', distract: ['to', 'at', 'in'], cn: '迟到', exp: 'be late <b>for</b> sth. 迟到。' },
+      { q: 'Don\'t worry. We still have plenty ___ time.', a: 'of', distract: ['in', 'for', 'with'], cn: '大量；充足', exp: 'plenty <b>of</b> + 名词，表示"大量的"。' },
+      { q: 'She helps her mother ___ the housework.', a: 'with', distract: ['for', 'on', 'to'], cn: '帮助某人做某事', exp: 'help sb. <b>with</b> sth. 帮助某人做某事。' }
+    ],
+    grammar: [
+      { q: 'I ___ my homework when the phone rang.', a: 'was doing', distract: ['do', 'did', 'have done'], tip: 'when + 过去时 → 过去进行时', exp: 'when 引导的从句用一般过去时，主句表示"正在做"用过去进行时 <b>was doing</b>。' },
+      { q: 'She has lived here ___ 2010.', a: 'since', distract: ['for', 'in', 'from'], tip: 'since + 时间点', exp: 'since + 时间点（2010），for + 时间段（ten years）。' },
+      { q: 'He ___ to bed until eleven last night.', a: "didn't go", distract: ['doesn\'t go', 'not go', 'isn\'t going'], tip: 'not ... until', exp: 'not ... until 直到…才：last night 用过去时 <b>didn\'t go</b>。' },
+      { q: 'How ___ do you exercise? — Twice a week.', a: 'often', distract: ['long', 'soon', 'far'], tip: '问频率', exp: 'How <b>often</b> 问频率；How long 问时长；How soon 问多久以后。' },
+      { q: 'It\'s important ___ us to keep healthy.', a: 'for', distract: ['of', 'to', 'with'], tip: 'It\'s + adj. + for sb.', exp: 'It\'s important <b>for</b> sb. to do sth.（形容词描述事情本身用 for，描述人的品质用 of）。' }
+    ]
+  },
+  {
+    no: 3, tag: 'U3', name: 'Unit 3 The Internet', cn: '互联网 · 网络生活',
+    words: [
+      { w: 'internet', cn: '互联网', syl: 'in-ter-net' },
+      { w: 'website', cn: '网站', syl: 'web-site' },
+      { w: 'online', cn: '在线的', syl: 'on-line' },
+      { w: 'search', cn: '搜索', syl: 'search' },
+      { w: 'download', cn: '下载', syl: 'down-load' },
+      { w: 'upload', cn: '上传', syl: 'up-load' },
+      { w: 'information', cn: '信息', syl: 'in-for-ma-tion' },
+      { w: 'message', cn: '消息；信息', syl: 'mes-sage' },
+      { w: 'email', cn: '电子邮件', syl: 'e-mail' },
+      { w: 'account', cn: '账户', syl: 'ac-count' },
+      { w: 'password', cn: '密码', syl: 'pass-word' },
+      { w: 'safety', cn: '安全', syl: 'safe-ty' },
+      { w: 'private', cn: '私人的', syl: 'pri-vate' },
+      { w: 'protect', cn: '保护', syl: 'pro-tect' },
+      { w: 'connect', cn: '连接', syl: 'con-nect' },
+      { w: 'available', cn: '可获得的', syl: 'a-vail-a-ble' },
+      { w: 'popular', cn: '受欢迎的', syl: 'pop-u-lar' },
+      { w: 'dangerous', cn: '危险的', syl: 'dan-ger-ous' }
+    ],
+    forms: [
+      { q: 'The Internet is ___ (use) for finding information.', a: 'used', distract: ['use', 'using', 'uses'], sub: '💡 be used for', exp: 'be <b>used</b> for doing sth. 被用于做某事（被动语态）。', speak: 'The Internet is used for finding information.' },
+      { q: 'We should keep our personal information ___ (safety).', a: 'safe', distract: ['safety', 'safely', 'safeties'], sub: '💡 keep + 宾语 + 形容词', exp: 'keep sth. + 形容词：keep it <b>safe</b> 保持安全。', speak: 'We should keep our personal information safe.' },
+      { q: 'Chatting online can be ___ (danger).', a: 'dangerous', distract: ['danger', 'dangerously', 'dangers'], sub: '💡 be + 形容词', exp: 'danger（名词）→ <b>dangerous</b>（形容词）。', speak: 'Chatting online can be dangerous.' },
+      { q: 'It is ___ (help) to learn English online.', a: 'helpful', distract: ['help', 'helping', 'helps'], sub: '💡 It is + 形容词', exp: 'help → <b>helpful</b>（有帮助的）。', speak: 'It is helpful to learn English online.' }
+    ],
+    phrases: [
+      { q: 'You can search ___ information on the Internet.', a: 'for', distract: ['to', 'at', 'on'], cn: '搜索', exp: 'search <b>for</b> sth. 搜索某物；search sb. 搜身。' },
+      { q: 'Please log ___ to your account.', a: 'in', distract: ['on', 'at', 'to'], cn: '登录', exp: 'log <b>in</b> 登录；log out 退出登录。' },
+      { q: 'He is interested ___ computer games.', a: 'in', distract: ['on', 'at', 'for'], cn: '对…感兴趣', exp: 'be interested <b>in</b> sth./doing sth.。' },
+      { q: 'Keep ___ touch with your friends by email.', a: 'in', distract: ['on', 'at', 'with'], cn: '保持联系', exp: 'keep <b>in</b> touch with sb. 与某人保持联系。' },
+      { q: 'The app is popular ___ young people.', a: 'with', distract: ['to', 'for', 'in'], cn: '受…欢迎', exp: 'be popular <b>with</b> sb. 受某人欢迎。' }
+    ],
+    grammar: [
+      { q: 'The Internet makes our life ___ (easy) than before.', a: 'easier', distract: ['easy', 'easiest', 'more easy'], tip: 'than → 比较级', exp: 'than 表比较，easy → <b>easier</b>。' },
+      { q: 'We should use the Internet ___ (careful).', a: 'carefully', distract: ['careful', 'care', 'carefulness'], tip: '修饰动词用副词', exp: '修饰动词 use 用副词 <b>carefully</b>。' },
+      { q: 'Students ___ play computer games too much.', a: "shouldn't", distract: ['should', 'must', 'can'], tip: '应该不要', exp: '依据语境表达建议：<b>shouldn\'t</b> 不应该。' },
+      { q: 'More and more people ___ shopping online now.', a: 'are doing', distract: ['do', 'did', 'have done'], tip: 'now → 现在进行时', exp: 'now 提示现在进行时：<b>are doing</b>。' },
+      { q: 'It is dangerous ___ (give) your password to others.', a: 'to give', distract: ['give', 'giving', 'gave'], tip: 'It is + adj. + to do', exp: 'It is + adj. + <b>to do</b> sth. 句型。' }
+    ]
+  },
+  {
+    no: 4, tag: 'U4', name: 'Unit 4 Great Inventions', cn: '伟大发明 · 被动语态',
+    words: [
+      { w: 'invention', cn: '发明', syl: 'in-ven-tion' },
+      { w: 'invent', cn: '发明', syl: 'in-vent' },
+      { w: 'inventor', cn: '发明家', syl: 'in-ven-tor' },
+      { w: 'discover', cn: '发现', syl: 'dis-cov-er' },
+      { w: 'machine', cn: '机器', syl: 'ma-chine' },
+      { w: 'electricity', cn: '电', syl: 'e-lec-tric-i-ty' },
+      { w: 'paper', cn: '纸', syl: 'pa-per' },
+      { w: 'printing', cn: '印刷', syl: 'print-ing' },
+      { w: 'compass', cn: '指南针', syl: 'com-pass' },
+      { w: 'gunpowder', cn: '火药', syl: 'gun-pow-der' },
+      { w: 'ancient', cn: '古代的', syl: 'an-cient' },
+      { w: 'modern', cn: '现代的', syl: 'mod-ern' },
+      { w: 'improve', cn: '改进；提高', syl: 'im-prove' },
+      { w: 'develop', cn: '发展；开发', syl: 'de-vel-op' },
+      { w: 'useful', cn: '有用的', syl: 'use-ful' },
+      { w: 'change', cn: '改变；变化', syl: 'change' },
+      { w: 'widely', cn: '广泛地', syl: 'wide-ly' },
+      { w: 'century', cn: '世纪', syl: 'cen-tu-ry' }
+    ],
+    forms: [
+      { q: 'Paper ___ (invent) in China.', a: 'was invented', distract: ['invented', 'is invented', 'invents'], sub: '💡 一般过去时被动语态', exp: '纸被发明（过去）：<b>was invented</b>（be + 过去分词）。', speak: 'Paper was invented in China.' },
+      { q: 'The telephone ___ (invent) by Bell in 1876.', a: 'was invented', distract: ['invented', 'was inventing', 'is invented'], sub: '💡 by + 发明人 → 被动', exp: 'by Bell 表明被动：<b>was invented</b>。', speak: 'The telephone was invented by Bell in 1876.' },
+      { q: 'These machines ___ (use) in factories today.', a: 'are used', distract: ['use', 'used', 'using'], sub: '💡 一般现在时被动', exp: 'today 现在时 + 被动：<b>are used</b>。', speak: 'These machines are used in factories today.' },
+      { q: 'The computer is one of the greatest ___ (invent).', a: 'inventions', distract: ['invention', 'inventor', 'invent'], sub: '💡 one of + 复数名词', exp: 'one of the greatest <b>inventions</b>（one of + 复数）。', speak: 'The computer is one of the greatest inventions.' },
+      { q: 'Chinese people are ___ (pride) of the four great inventions.', a: 'proud', distract: ['pride', 'proudly', 'proudness'], sub: '💡 be proud of', exp: 'be <b>proud</b> of sth. 为…自豪（pride 是名词）。', speak: 'Chinese people are proud of the four great inventions.' }
+    ],
+    phrases: [
+      { q: 'The four great inventions were made ___ ancient China.', a: 'in', distract: ['at', 'on', 'by'], cn: '在古代中国', exp: 'in + 国家/地点：in ancient China。' },
+      { q: 'Paper was invented ___ Cai Lun.', a: 'by', distract: ['from', 'with', 'of'], cn: '由…（发明）', exp: '被动语态中"由某人"用 <b>by</b>。' },
+      { q: 'This machine is used ___ printing books.', a: 'for', distract: ['to', 'in', 'at'], cn: '用于做某事', exp: 'be used <b>for</b> doing sth.；be used to do sth. 也可。' },
+      { q: 'The Internet has changed our lives ___ many ways.', a: 'in', distract: ['at', 'on', 'for'], cn: '在许多方面', exp: 'in many ways 在许多方面。' },
+      { q: 'We should take pride ___ our country.', a: 'in', distract: ['of', 'at', 'on'], cn: '为…感到自豪', exp: 'take pride <b>in</b> sth. = be proud of sth.。' }
+    ],
+    grammar: [
+      { q: 'English ___ (speak) in many countries.', a: 'is spoken', distract: ['speaks', 'is speaking', 'spoke'], tip: '被动语态', exp: '英语被说（被动）：<b>is spoken</b>。' },
+      { q: 'When ___ the Great Wall ___ (build)?', a: 'was; built', distract: ['did; build', 'is; built', 'was; building'], tip: '被动语态疑问句', exp: '被动语态疑问：When <b>was</b> the Great Wall <b>built</b>?。' },
+      { q: 'The book ___ (write) by Lu Xun in 1921.', a: 'was written', distract: ['wrote', 'is written', 'was writing'], tip: '过去时被动', exp: '<b>was written</b>（write 的过去分词是 written）。' },
+      { q: 'A lot of trees ___ (plant) every year.', a: 'are planted', distract: ['plant', 'planted', 'are planting'], tip: 'every year → 现在时被动', exp: 'every year 用现在时被动：<b>are planted</b>。' },
+      { q: 'The camera ___ (use) to take photos.', a: 'is used', distract: ['uses', 'used', 'using'], tip: '被动语态', exp: '<b>is used</b> to do sth. 被用来做某事。' }
+    ]
+  },
+  {
+    no: 5, tag: 'U5', name: 'Unit 5 Educational Exchanges', cn: '教育交流 · 学习与成长',
+    words: [
+      { w: 'exchange', cn: '交流；交换', syl: 'ex-change' },
+      { w: 'educational', cn: '教育的', syl: 'ed-u-ca-tion-al' },
+      { w: 'experience', cn: '经历；经验', syl: 'ex-pe-ri-ence' },
+      { w: 'culture', cn: '文化', syl: 'cul-ture' },
+      { w: 'tradition', cn: '传统', syl: 'tra-di-tion' },
+      { w: 'custom', cn: '习俗', syl: 'cus-tom' },
+      { w: 'foreign', cn: '外国的', syl: 'for-eign' },
+      { w: 'abroad', cn: '在国外', syl: 'a-broad' },
+      { w: 'improve', cn: '提高；改善', syl: 'im-prove' },
+      { w: 'progress', cn: '进步', syl: 'pro-gress' },
+      { w: 'challenge', cn: '挑战', syl: 'chal-lenge' },
+      { w: 'confident', cn: '自信的', syl: 'con-fi-dent' },
+      { w: 'independent', cn: '独立的', syl: 'in-de-pen-dent' },
+      { w: 'communicate', cn: '交流；沟通', syl: 'com-mu-ni-cate' },
+      { w: 'adapt', cn: '适应', syl: 'a-dapt' },
+      { w: 'achieve', cn: '实现；达到', syl: 'a-chieve' },
+      { w: 'succeed', cn: '成功', syl: 'suc-ceed' },
+      { w: 'memorable', cn: '难忘的', syl: 'mem-o-ra-ble' }
+    ],
+    forms: [
+      { q: 'He becomes more ___ (independence) after the exchange.', a: 'independent', distract: ['independence', 'independently', 'independents'], sub: '💡 become + 形容词', exp: 'independence（名词）→ <b>independent</b>（形容词）。', speak: 'He becomes more independent after the exchange.' },
+      { q: 'She has made great ___ (progress) in English.', a: 'progress', distract: ['progresses', 'progressing', 'progressive'], sub: '💡 progress 不可数', exp: 'progress 是不可数名词，不加 s：make great <b>progress</b>。', speak: 'She has made great progress in English.' },
+      { q: 'It was a ___ (memory) experience for me.', a: 'memorable', distract: ['memory', 'memorize', 'memorably'], sub: '💡 形容词修饰名词', exp: 'memory → <b>memorable</b>（难忘的）。', speak: 'It was a memorable experience for me.' },
+      { q: 'He is confident ___ winning the match.', a: 'of', distract: ['in', 'at', 'for'], sub: '💡 be confident of', exp: 'be confident <b>of</b> doing sth. 对做某事有信心。', speak: 'He is confident of winning the match.' }
+    ],
+    phrases: [
+      { q: 'She went to England ___ an exchange student.', a: 'as', distract: ['like', 'for', 'to'], cn: '作为', exp: 'as 作为（身份）：as an exchange student。' },
+      { q: 'We should learn ___ each other.', a: 'from', distract: ['to', 'with', 'of'], cn: '向…学习', exp: 'learn <b>from</b> sb. 向某人学习。' },
+      { q: 'He has made friends ___ many foreign students.', a: 'with', distract: ['to', 'for', 'of'], cn: '与…交朋友', exp: 'make friends <b>with</b> sb.。' },
+      { q: 'It takes time to adapt ___ a new culture.', a: 'to', distract: ['with', 'for', 'in'], cn: '适应', exp: 'adapt <b>to</b> sth. 适应。' },
+      { q: 'She succeeded ___ passing the exam.', a: 'in', distract: ['at', 'on', 'to'], cn: '成功做某事', exp: 'succeed <b>in</b> doing sth. 成功做某事。' }
+    ],
+    grammar: [
+      { q: 'I have been to Beijing ___ three times.', a: 'for', distract: ['since', 'at', 'in'], tip: 'for + 次数? 注意', exp: '此处表"去了三次"，用现在完成时 + 次数表达：have been to ... three times；若需介词关注 since/for 区别：since+时间点、for+时间段。' },
+      { q: 'This is the most ___ (interest) book I have ever read.', a: 'interesting', distract: ['interested', 'interest', 'interests'], tip: '-ing 修饰物', exp: '修饰物（book）用 <b>interesting</b>；人感到兴趣用 interested。' },
+      { q: 'He speaks English as ___ (good) as his teacher.', a: 'well', distract: ['good', 'better', 'best'], tip: 'as ... as 中间用原级', exp: 'as ... as 中间用形容词/副词原级；修饰动词 speak 用副词 <b>well</b>。' },
+      { q: 'She is used to ___ (live) in a foreign country.', a: 'living', distract: ['live', 'lived', 'lives'], tip: 'be used to doing', exp: 'be used to <b>doing</b> sth. 习惯于做某事（to 是介词）。' },
+      { q: 'Not only I but also he ___ (be) interested in English.', a: 'is', distract: ['are', 'am', 'were'], tip: '就远原则', exp: 'not only...but also 连接主语时遵循就近原则，靠近 he → <b>is</b>。' }
+    ]
+  },
+  {
+    no: 6, tag: 'U6', name: 'Unit 6 Ancient Stories', cn: '古代故事 · 叙事与过去时',
+    words: [
+      { w: 'ancient', cn: '古代的', syl: 'an-cient' },
+      { w: 'story', cn: '故事', syl: 'sto-ry' },
+      { w: 'legend', cn: '传说', syl: 'leg-end' },
+      { w: 'hero', cn: '英雄', syl: 'he-ro' },
+      { w: 'brave', cn: '勇敢的', syl: 'brave' },
+      { w: 'clever', cn: '聪明的', syl: 'clev-er' },
+      { w: 'wisdom', cn: '智慧', syl: 'wis-dom' },
+      { w: 'courage', cn: '勇气', syl: 'cour-age' },
+      { w: 'battle', cn: '战斗', syl: 'bat-tle' },
+      { w: 'enemy', cn: '敌人', syl: 'en-e-my' },
+      { w: 'victory', cn: '胜利', syl: 'vic-to-ry' },
+      { w: 'defeat', cn: '击败；失败', syl: 'de-feat' },
+      { w: 'escape', cn: '逃跑', syl: 'es-cape' },
+      { w: 'pretend', cn: '假装', syl: 'pre-tend' },
+      { w: 'trick', cn: '诡计；欺骗', syl: 'trick' },
+      { w: 'wooden', cn: '木制的', syl: 'wood-en' },
+      { w: 'horse', cn: '马', syl: 'horse' },
+      { w: 'army', cn: '军队', syl: 'ar-my' }
+    ],
+    forms: [
+      { q: 'The story ___ (happen) many years ago.', a: 'happened', distract: ['happens', 'happening', 'has happened'], sub: '💡 ago → 一般过去时', exp: 'many years ago 用一般过去时：<b>happened</b>。', speak: 'The story happened many years ago.' },
+      { q: 'They ___ (fight) bravely in the battle.', a: 'fought', distract: ['fight', 'fighting', 'fights'], sub: '💡 叙述过去用过去式', exp: 'fight 的过去式是 <b>fought</b>。', speak: 'They fought bravely in the battle.' },
+      { q: 'The wooden horse was full ___ soldiers.', a: 'of', distract: ['in', 'with', 'on'], sub: '💡 be full of', exp: 'be full <b>of</b> sth. 充满某物。', speak: 'The wooden horse was full of soldiers.' },
+      { q: 'He pretended ___ (be) asleep.', a: 'to be', distract: ['be', 'being', 'was'], sub: '💡 pretend to do', exp: 'pretend <b>to be</b> + 形容词/名词。', speak: 'He pretended to be asleep.' }
+    ],
+    phrases: [
+      { q: 'The Greeks won the war ___ a trick.', a: 'with', distract: ['by', 'in', 'of'], cn: '用…（手段）', exp: 'with a trick 用诡计（具体手段）。' },
+      { q: 'They succeeded ___ capturing the city.', a: 'in', distract: ['at', 'on', 'with'], cn: '成功做某事', exp: 'succeed <b>in</b> doing sth.。' },
+      { q: 'He escaped ___ the prison.', a: 'from', distract: ['of', 'off', 'out'], cn: '从…逃跑', exp: 'escape <b>from</b> 从…逃走。' },
+      { q: 'The story is based ___ a true event.', a: 'on', distract: ['in', 'at', 'for'], cn: '基于', exp: 'be based <b>on</b> sth. 基于某事物。' },
+      { q: 'We should learn ___ the hero.', a: 'from', distract: ['to', 'with', 'of'], cn: '向…学习', exp: 'learn <b>from</b> sb. 向某人学习。' }
+    ],
+    grammar: [
+      { q: 'While I ___ (read), the lights went out.', a: 'was reading', distract: ['read', 'am reading', 'have read'], tip: 'while + 过去进行时', exp: 'while 引导持续性动作，用过去进行时 <b>was reading</b>。' },
+      { q: 'He ___ (tell) me the story yesterday.', a: 'told', distract: ['tell', 'tells', 'has told'], tip: 'yesterday → 过去时', exp: 'yesterday 用一般过去时：<b>told</b>。' },
+      { q: 'The soldiers ___ (hide) in the horse.', a: 'hid', distract: ['hide', 'hidden', 'hides'], tip: '叙述过去', exp: 'hide 的过去式 <b>hid</b>，过去分词 hidden。' },
+      { q: 'It was ___ (surprise) that they won.', a: 'surprising', distract: ['surprised', 'surprise', 'surprises'], tip: '-ing 修饰事情', exp: '修饰事情（that从句内容）用 <b>surprising</b>。' },
+      { q: 'By the time we arrived, the battle ___ (end).', a: 'had ended', distract: ['ended', 'has ended', 'was ending'], tip: '过去的过去 → 过去完成时', exp: 'by the time + 过去时，主句用过去完成时 <b>had ended</b>。' }
+    ]
+  },
+  {
+    no: 7, tag: 'U7', name: 'Unit 7 Memory', cn: '记忆 · 学习方法',
+    words: [
+      { w: 'memory', cn: '记忆力；回忆', syl: 'mem-o-ry' },
+      { w: 'memorize', cn: '记住；背诵', syl: 'mem-o-rize' },
+      { w: 'remember', cn: '记得', syl: 're-mem-ber' },
+      { w: 'forget', cn: '忘记', syl: 'for-get' },
+      { w: 'remind', cn: '提醒', syl: 're-mind' },
+      { w: 'method', cn: '方法', syl: 'meth-od' },
+      { w: 'skill', cn: '技能；技巧', syl: 'skill' },
+      { w: 'ability', cn: '能力', syl: 'a-bil-i-ty' },
+      { w: 'review', cn: '复习', syl: 're-view' },
+      { w: 'repeat', cn: '重复', syl: 're-peat' },
+      { w: 'associate', cn: '联想', syl: 'as-so-ci-ate' },
+      { w: 'imagine', cn: '想象', syl: 'i-mag-ine' },
+      { w: 'picture', cn: '图画；想象', syl: 'pic-ture' },
+      { w: 'mind', cn: '头脑；介意', syl: 'mind' },
+      { w: 'effective', cn: '有效的', syl: 'ef-fec-tive' },
+      { w: 'improve', cn: '提高', syl: 'im-prove' },
+      { w: 'concentrate', cn: '集中（注意力）', syl: 'con-cen-trate' },
+      { w: 'regularly', cn: '定期地', syl: 'reg-u-lar-ly' }
+    ],
+    forms: [
+      { q: 'He ___ (forget) to bring his book yesterday.', a: 'forgot', distract: ['forget', 'forgets', 'forgotten'], sub: '💡 yesterday → 过去式', exp: 'forget 的过去式 <b>forgot</b>。', speak: 'He forgot to bring his book yesterday.' },
+      { q: 'This is an ___ (effect) way to memorize words.', a: 'effective', distract: ['effect', 'effectively', 'effects'], sub: '💡 an + 形容词 + 名词', exp: 'effect → <b>effective</b>（有效的）。', speak: 'This is an effective way to memorize words.' },
+      { q: 'She has a good ___ (memorize) for names.', a: 'memory', distract: ['memorize', 'memorized', 'memorizing'], sub: '💡 a good + 名词', exp: 'a good <b>memory</b> for sth. 对某事物记忆力好。', speak: 'She has a good memory for names.' },
+      { q: 'I try ___ (remember) new words every day.', a: 'to remember', distract: ['remember', 'remembering', 'remembered'], sub: '💡 try to do', exp: 'try <b>to remember</b> 努力记住。', speak: 'I try to remember new words every day.' }
+    ],
+    phrases: [
+      { q: 'Please remind me ___ the meeting tomorrow.', a: 'of', distract: ['to', 'with', 'for'], cn: '提醒某人某事', exp: 'remind sb. <b>of</b> sth. 提醒某人某事；remind sb. to do 提醒去做。' },
+      { q: 'We should concentrate ___ our study.', a: 'on', distract: ['in', 'at', 'for'], cn: '专注于', exp: 'concentrate <b>on</b> sth. 专注于某事。' },
+      { q: 'He is good ___ remembering faces.', a: 'at', distract: ['in', 'on', 'with'], cn: '擅长', exp: 'be good <b>at</b> doing sth.。' },
+      { q: 'I often associate the word ___ a picture.', a: 'with', distract: ['to', 'for', 'of'], cn: '把…与…联想', exp: 'associate A <b>with</b> B 把 A 与 B 联系起来。' },
+      { q: 'In order ___ pass the exam, he reviews every day.', a: 'to', distract: ['for', 'of', 'that'], cn: '为了', exp: 'in order <b>to</b> do sth. 为了做某事。' }
+    ],
+    grammar: [
+      { q: 'The more you practice, the ___ (good) your memory will be.', a: 'better', distract: ['good', 'best', 'well'], tip: 'the + 比较级, the + 比较级', exp: 'the more..., the <b>better</b>... 越…越…。' },
+      { q: 'You\'d better ___ (not stay) up late.', a: 'not stay', distract: ['not to stay', 'don\'t stay', 'not staying'], tip: 'had better not do', exp: 'had better <b>not do</b> sth. 最好不要做某事。' },
+      { q: 'I find it hard ___ (remember) all the words.', a: 'to remember', distract: ['remember', 'remembering', 'remembered'], tip: 'find it + adj. + to do', exp: 'find it + 形容词 + <b>to do</b> sth.。' },
+      { q: 'He practiced ___ (speak) English every day.', a: 'speaking', distract: ['speak', 'to speak', 'spoke'], tip: 'practice doing', exp: 'practice <b>doing</b> sth. 练习做某事。' },
+      { q: 'It is no use ___ (worry) about the past.', a: 'worrying', distract: ['worry', 'to worry', 'worried'], tip: 'It is no use doing', exp: 'It is no use <b>doing</b> sth. 做某事没用。' }
+    ]
+  },
+  {
+    no: 8, tag: 'U8', name: 'Unit 8 English Week', cn: '英语周 · 活动与建议',
+    words: [
+      { w: 'activity', cn: '活动', syl: 'ac-tiv-i-ty' },
+      { w: 'competition', cn: '比赛；竞赛', syl: 'com-pe-ti-tion' },
+      { w: 'performance', cn: '表演；表现', syl: 'per-for-mance' },
+      { w: 'audience', cn: '观众；听众', syl: 'au-di-ence' },
+      { w: 'stage', cn: '舞台', syl: 'stage' },
+      { w: 'poster', cn: '海报', syl: 'post-er' },
+      { w: 'organize', cn: '组织', syl: 'or-gan-ize' },
+      { w: 'arrange', cn: '安排', syl: 'ar-range' },
+      { w: 'suggest', cn: '建议', syl: 'sug-gest' },
+      { w: 'advice', cn: '建议（不可数）', syl: 'ad-vice' },
+      { w: 'prepare', cn: '准备', syl: 'pre-pare' },
+      { w: 'confident', cn: '自信的', syl: 'con-fi-dent' },
+      { w: 'nervous', cn: '紧张的', syl: 'nerv-ous' },
+      { w: 'cheerful', cn: '愉快的', syl: 'cheer-ful' },
+      { w: 'encourage', cn: '鼓励', syl: 'en-cour-age' },
+      { w: 'improve', cn: '提高', syl: 'im-prove' },
+      { w: 'participate', cn: '参与', syl: 'par-tic-i-pate' },
+      { w: 'volunteer', cn: '志愿者', syl: 'vol-un-teer' }
+    ],
+    forms: [
+      { q: 'I would like to give you some ___ (advise).', a: 'advice', distract: ['advises', 'advices', 'advising'], sub: '💡 advice 不可数', exp: 'advice 是不可数名词，不能加 s：give sb. some <b>advice</b>。', speak: 'I would like to give you some advice.' },
+      { q: 'The students are ___ (excite) about the English Week.', a: 'excited', distract: ['exciting', 'excite', 'excitement'], sub: '💡 人用 -ed', exp: 'students 是人 → <b>excited</b>（感到兴奋）；exciting 修饰事物。', speak: 'The students are excited about the English Week.' },
+      { q: 'Our teacher encouraged us ___ (participate) in the contest.', a: 'to participate', distract: ['participate', 'participating', 'participated'], sub: '💡 encourage sb. to do', exp: 'encourage sb. <b>to do</b> sth. 鼓励某人做某事。', speak: 'Our teacher encouraged us to participate in the contest.' },
+      { q: 'He felt ___ (nerve) before the competition.', a: 'nervous', distract: ['nerve', 'nervously', 'nerves'], sub: '💡 feel + 形容词', exp: 'nerve（名词）→ <b>nervous</b>（紧张的）。', speak: 'He felt nervous before the competition.' }
+    ],
+    phrases: [
+      { q: 'Our class is preparing ___ the singing competition.', a: 'for', distract: ['to', 'at', 'on'], cn: '为…做准备', exp: 'prepare <b>for</b> sth. 为某事做准备。' },
+      { q: 'He took part ___ the speech contest.', a: 'in', distract: ['on', 'at', 'for'], cn: '参加', exp: 'take part <b>in</b> = participate in 参加。' },
+      { q: 'May I give you a piece ___ advice?', a: 'of', distract: ['in', 'on', 'for'], cn: '一条建议', exp: 'a piece <b>of</b> advice 一条建议（advice 不可数）。' },
+      { q: 'Don\'t be nervous. Just be confident ___ yourself.', a: 'of', distract: ['in', 'at', 'for'], cn: '对…有信心', exp: 'be confident <b>of</b> oneself 对自己有信心。' },
+      { q: 'The audience cheered ___ the performers.', a: 'for', distract: ['to', 'at', 'on'], cn: '为…欢呼', exp: 'cheer <b>for</b> sb. 为某人加油/欢呼。' }
+    ],
+    grammar: [
+      { q: 'Why ___ you join the English club? — Good idea!', a: "don't", distract: ['not', 'not to', 'no'], tip: 'Why don\'t you...?', exp: '提建议：Why <b>don\'t</b> you do sth.? 或 Why not do sth.?。' },
+      { q: 'How about ___ (hold) an English party?', a: 'holding', distract: ['hold', 'to hold', 'held'], tip: 'How about + doing', exp: 'How about <b>doing</b> sth.? 做某事怎么样？' },
+      { q: 'You should practice ___ (much) to improve your English.', a: 'more', distract: ['many', 'most', 'much'], tip: '比较级表"更多"', exp: 'practice <b>more</b> 多练习（比较级）。' },
+      { q: 'The competition ___ (hold) next Friday.', a: 'will be held', distract: ['will hold', 'is holding', 'held'], tip: '一般将来时被动', exp: '下周举行（被动将来）：<b>will be held</b>。' },
+      { q: 'I am looking forward to ___ (see) your performance.', a: 'seeing', distract: ['see', 'saw', 'seen'], tip: 'look forward to doing', exp: 'look forward to <b>doing</b> sth.（to 是介词）。' }
+    ]
+  }
+];
+/* 全单元汇总（供专项/真题模块复用） */
+const ALL_WORDS = UNITS.reduce((a, u) => a.concat(u.words || []), []);
+const ALL_PHRASES = UNITS.reduce((a, u) => a.concat(u.phrases || []), []);
+const ALL_GRAMMAR = UNITS.reduce((a, u) => a.concat(u.grammar || []), []);
+const ALL_FORMS = UNITS.reduce((a, u) => a.concat(u.forms || []), []);
+
+const SPECIAL = [
+  {
+    no: '≋', tag: '短语', name: '短语特训', cn: '介词/副词搭配 30+ · 每天一局',
+    kind: 'special', icon: '≋', words: [], phrases: ALL_PHRASES
+  },
+  {
+    no: '¶', tag: '语法', name: '语法特训', cn: '时态 · 被动 · 比较级 · 从句',
+    kind: 'special', icon: '¶', words: [], phrases: [], grammar: ALL_GRAMMAR
+  },
+  {
+    no: '考', tag: '真题', name: '真题冲刺', cn: '全题型混合 · 第9题压轴双倍星币',
+    kind: 'exam', icon: '考',
+    words: ALL_WORDS, phrases: ALL_PHRASES, grammar: ALL_GRAMMAR, forms: ALL_FORMS
+  }
+];
+
+/* 情景对话（校考交际题风格） */
+const DIALOGUES = [
+  { q: '— Would you like to join our English club?<br>— ______', options: ["Yes, I'd love to.", 'You are welcome.', 'It doesn\'t matter.', 'Never mind.'], a: "Yes, I'd love to.", exp: 'Would you like to...? 邀请，肯定回答 Yes, I\'d love to.；拒绝用 I\'d love to, but...。' },
+  { q: '— I\'m sorry I\'m late for class.<br>— ______', options: ['That\'s all right.', 'You\'re welcome.', 'Thank you.', 'Me too.'], a: "That's all right.", exp: '别人道歉（I\'m sorry）时回答 That\'s all right. / Never mind.。' },
+  { q: '— Thank you for helping me with my homework.<br>— ______', options: ["You're welcome.", 'Never mind.', 'That\'s right.', 'All right.'], a: "You're welcome.", exp: '别人道谢（Thank you）时回答 You\'re welcome.。' },
+  { q: '— How often do you play basketball?<br>— ______', options: ['Twice a week.', 'Two hours.', 'Two kilometers.', 'Very well.'], a: 'Twice a week.', exp: 'How often 问频率，答 Twice a week（一周两次）。' },
+  { q: '— How long have you studied English?<br>— ______', options: ['For six years.', 'Six times.', 'In 2018.', 'Very much.'], a: 'For six years.', exp: 'How long 问时长，答 For + 时间段。' },
+  { q: '— Could you please open the window?<br>— ______', options: ['Of course.', 'No, thanks.', 'I\'m fine.', 'You\'re right.'], a: 'Of course.', exp: 'Could you please...? 请求，答 Of course. / Sure.。' },
+  { q: '— Shall we meet at the school gate at eight?<br>— ______', options: ['Good idea.', 'You\'re welcome.', 'I\'m sorry.', 'That\'s right.'], a: 'Good idea.', exp: 'Shall we...? 提出建议，答 Good idea. / OK.。' },
+  { q: '— What\'s your favourite subject?<br>— ______', options: ['English.', 'On Monday.', 'Mr Li.', 'In the classroom.'], a: 'English.', exp: 'What\'s your favourite...? 问最喜欢什么，答具体事物。' },
+  { q: '— How do you like Guangzhou?<br>— ______', options: ['It\'s wonderful.', 'By bus.', 'Twice.', 'Last year.'], a: "It's wonderful.", exp: 'How do you like...? 问看法，答评价（It\'s wonderful.）。' },
+  { q: '— You look tired. Why don\'t you have a rest?<br>— ______', options: ['Good idea. Thanks.', 'I don\'t think so, thanks.', 'That\'s all right.', 'Never mind.'], a: 'Good idea. Thanks.', exp: 'Why don\'t you...? 提建议，答 Good idea. / That\'s a good idea.。' },
+  { q: '— Excuse me, could you tell me the way to the library?<br>— ______', options: ['Go along this street and turn left.', 'I\'m fine, thank you.', 'Yes, I can do it.', 'It\'s very nice.'], a: 'Go along this street and turn left.', exp: '问路（the way to...）要用指路用语回答。' },
+  { q: '— What\'s the weather like in winter in Guangzhou?<br>— ______', options: ['It\'s warm and wet.', 'It\'s Monday.', 'It\'s eight o\'clock.', 'It\'s mine.'], a: "It's warm and wet.", exp: 'What\'s the weather like? 问天气，答天气形容词。' }
+];
+
+/* 压轴题（综合语法陷阱） */
+const BOSSES = [
+  { q: 'The more careful you are, the ___ mistakes you will make.', options: ['fewer', 'less', 'little', 'few'], a: 'fewer', tip: 'mistakes 可数复数', exp: 'the + 比较级, the + 比较级；mistakes 是可数名词复数，用 <b>fewer</b>（less 修饰不可数）。' },
+  { q: '— Has your father come back? — Yes. He ___ back an hour ago.', options: ['came', 'has come', 'comes', 'had come'], a: 'came', tip: 'ago → 一般过去时', exp: 'an hour ago 是明确的过去时间，必须用一般过去时 <b>came</b>，不能用现在完成时。' },
+  { q: 'The bridge ___ two years ago.', options: ['was built', 'was building', 'built', 'has built'], a: 'was built', tip: '被动 + 过去时', exp: '桥"被建造"：<b>was built</b>（be + 过去分词）。' },
+  { q: 'He asked me ___ I could help him with his English.', options: ['whether', 'that', 'what', 'which'], a: 'whether', tip: '一般疑问句转宾语从句', exp: '原句是"Can you help me...?"（一般疑问句）→ 宾语从句用 <b>whether/if</b> 引导。' },
+  { q: 'By the time we got to the cinema, the film ___.', options: ['had begun', 'begun', 'has begun', 'begins'], a: 'had begun', tip: '过去的过去', exp: 'by the time + 过去时，主句动作发生在"更早的过去"→ 过去完成时 <b>had begun</b>。' },
+  { q: '___ he was very tired, he kept on working.', options: ['Although', 'Because', 'But', 'So'], a: 'Although', tip: '让步关系 + 不能与 but 连用', exp: '前后是让步关系（虽然…但是…），用 <b>Although</b>；although 不能与 but 连用。' },
+  { q: 'Remember ___ off the lights when you leave the classroom.', options: ['to turn', 'turning', 'turn', 'turned'], a: 'to turn', tip: 'remember to do vs doing', exp: 'remember <b>to do</b> 记得去做（还没做）；remember doing 记得做过。此处"离开时记得关灯"= 还没做。' },
+  { q: 'Neither Tom nor his parents ___ interested in the film.', options: ['are', 'is', 'has', 'was'], a: 'are', tip: 'neither...nor 就近原则', exp: 'neither...nor 连接主语时就近原则：靠近 parents（复数）→ <b>are</b>。' },
+  { q: 'This is the most interesting book ___ I have ever read.', options: ['that', 'which', 'what', 'who'], a: 'that', tip: '先行词有最高级修饰', exp: '先行词被最高级（the most interesting）修饰时，定语从句只用 <b>that</b>。' },
+  { q: 'I don\'t know if he ___ tomorrow. If he ___, I\'ll call you.', options: ['will come; comes', 'comes; will come', 'will come; will come', 'comes; comes'], a: 'will come; comes', tip: 'if 宾语从句 vs 条件状语从句', exp: '第一个 if 引导宾语从句（"是否"）用将来时 <b>will come</b>；第二个 if 引导条件状语从句，"主将从现"用 <b>comes</b>。' }
+];
+
+/* ==================== 工具 ==================== */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.prototype.slice.call(document.querySelectorAll(s));
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function uniq(arr) { return arr.filter((v, i) => arr.indexOf(v) === i); }
+function stripTags(s) { return String(s).replace(/<[^>]*>/g, ''); }
+
+/* ==================== 音效 ==================== */
+let AC = null;
+function beep(freq, dur, type, vol) {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    o.connect(g); g.connect(AC.destination);
+    g.gain.setValueAtTime(vol || 0.07, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + dur);
+    o.start(); o.stop(AC.currentTime + dur + 0.02);
+  } catch (e) {}
+}
+function sfx(kind) {
+  if (kind === 'right') { beep(660, .09, 'triangle'); setTimeout(() => beep(880, .12, 'triangle'), 85); }
+  else if (kind === 'wrong') beep(200, .2, 'sawtooth');
+  else if (kind === 'win') [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => beep(f, .16, 'triangle'), i * 110));
+  else beep(440, .05, 'square', .04);
+}
+
+/* ==================== 语音 ==================== */
+let voiceEn = null;
+function loadVoices() {
+  try {
+    const vs = speechSynthesis.getVoices() || [];
+    voiceEn = vs.find(v => /en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+  } catch (e) {}
+}
+if ('speechSynthesis' in window) {
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+function speak(text, rate) {
+  if (!('speechSynthesis' in window) || !text) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text));
+    u.lang = 'en-US'; u.rate = rate || 0.9; u.pitch = 1;
+    if (voiceEn) u.voice = voiceEn;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+/* ==================== 货币池（与王牌/登山共享） ==================== */
+const COIN_KEY = 'xb_coins';
+function sharedCoins() {
+  const v = parseInt(localStorage.getItem(COIN_KEY) || 'NaN', 10);
+  return isNaN(v) ? null : v;
+}
+let state = {
+  coins: 0, streak: 0, best: 0,
+  questions: [], qIndex: 0, correct: 0, locked: false,
+  module: null, curSpeak: null, earn: 0
+};
+function syncCoins() {
+  const v = sharedCoins();
+  if (v !== null) state.coins = v;
+  $('#chipCoins').textContent = '⭐ ' + state.coins;
+}
+function addCoins(n) {
+  const v = sharedCoins();
+  state.coins = (v !== null ? v : state.coins) + n;
+  localStorage.setItem(COIN_KEY, String(state.coins));
+  $('#chipCoins').textContent = '⭐ ' + state.coins;
+}
+function saveProgress() {
+  try { localStorage.setItem('eng8_best', String(state.best)); } catch (e) {}
+}
+try { state.best = parseInt(localStorage.getItem('eng8_best') || '0', 10) || 0; } catch (e) {}
+
+/* ==================== 逾期 ==================== */
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(t.__tm);
+  t.__tm = setTimeout(() => t.classList.remove('on'), 2000);
+}
+
+/* ==================== 题型生成器 ==================== */
+/* 1. 单词 中→英 */
+function genWordCnEn(u) {
+  const it = pick(u.words);
+  const opts = shuffle(uniq([it.w, ...shuffle(u.words.filter(x => x.w !== it.w)).slice(0, 3).map(x => x.w)]));
+  return {
+    tag: u.tag + ' · 单词', main: '「' + it.cn + '」的英文是？', sub: '💡 ' + (it.hint || '注意拼写'),
+    options: opts, correct: it.w, speakText: it.w, answerSpeak: it.w,
+    explain: '<b>' + it.w + '</b>（' + it.cn + '）' + (it.syl ? '<br>音节：' + it.syl : '')
+  };
+}
+/* 2. 单词 英→中 */
+function genWordEnCn(u) {
+  const it = pick(u.words);
+  const opts = shuffle(uniq([it.cn, ...shuffle(u.words.filter(x => x.cn !== it.cn)).slice(0, 3).map(x => x.cn)]));
+  return {
+    tag: u.tag + ' · 单词', main: '<b>' + it.w + '</b> 的意思是？', sub: (it.syl ? '音节：' + it.syl : ''),
+    options: opts, correct: it.cn, speakText: it.w, answerSpeak: it.w,
+    explain: '<b>' + it.w + '</b> = ' + it.cn
+  };
+}
+/* 3. 字母填空 */
+function genSpell(u) {
+  const it = pick(u.words.filter(x => x.w.length >= 4));
+  const w = it.w;
+  const pos = ri(1, w.length - 2);
+  const missCh = w[pos];
+  const shown = w.slice(0, pos) + '_' + w.slice(pos + 1);
+  const pool = 'abcdefghijklmnopqrstuvwxyz'.split('').filter(c => c !== missCh);
+  const opts = shuffle([missCh, ...shuffle(pool).slice(0, 3)]);
+  return {
+    tag: u.tag + ' · 拼写', main: '补全单词：<span class="blank">' + shown + '</span>（' + it.cn + '）',
+    sub: '💡 ' + (it.syl || '按音节记忆'),
+    options: opts, correct: missCh, speakText: null, answerSpeak: w,
+    explain: '完整单词：<b>' + w + '</b>（' + it.cn + '）'
+  };
+}
+/* 4. 词形变化（语法·词形） */
+function genForm(u) {
+  const it = pick(u.forms);
+  const opts = shuffle(uniq([it.a, ...shuffle(it.distract || []).slice(0, 3)]));
+  while (opts.length < 4) { opts.push(it.a + 's'); }
+  return {
+    tag: u.tag + ' · 词形', main: it.q, sub: it.sub || '💡 注意词性/时态/单复数',
+    options: shuffle(opts.slice(0, 4)), correct: it.a, speakText: it.speak || null, answerSpeak: it.speak || null,
+    explain: it.exp
+  };
+}
+/* 5. 短语搭配（介词/副词选择） */
+function genPhrase(u) {
+  const it = pick(u.phrases);
+  const opts = shuffle(uniq([it.a, ...shuffle(it.distract || []).slice(0, 3)]));
+  while (opts.length < 4) opts.push('of');
+  return {
+    tag: u.tag + ' · 短语', main: it.q, sub: '💡 ' + it.cn,
+    options: shuffle(opts.slice(0, 4)), correct: it.a, speakText: null, answerSpeak: null,
+    explain: it.exp
+  };
+}
+/* 6. 语法选择 */
+function genGrammar(u) {
+  const it = pick(u.grammar);
+  const opts = shuffle(uniq([it.a, ...shuffle(it.distract || []).slice(0, 3)]));
+  while (opts.length < 4) opts.push('to be');
+  return {
+    tag: u.tag + ' · 语法', main: it.q, sub: '💡 ' + (it.tip || ''),
+    options: shuffle(opts.slice(0, 4)), correct: it.a, speakText: null, answerSpeak: null,
+    explain: it.exp
+  };
+}
+/* 7. 情景对话 */
+function genDialogue() {
+  const it = pick(DIALOGUES);
+  return {
+    tag: '真题 · 情景对话', main: it.q, sub: '💡 选出最恰当的应答',
+    options: shuffle(it.options.slice()), correct: it.a, speakText: null, answerSpeak: null,
+    explain: it.exp, boss: false
+  };
+}
+/* 8. 真题压轴 */
+function genBoss() {
+  const it = pick(BOSSES);
+  return {
+    tag: '真题 · 压轴', main: it.q, sub: '💡 ' + (it.tip || ''), boss: true,
+    options: shuffle(it.options.slice()), correct: it.a, speakText: null, answerSpeak: null,
+    explain: it.exp
+  };
+}
+
+/* 单元模块题目池（每模块 10 题随机抽，题型混搭） */
+function buildQuestions(mod) {
+  const u = mod;
+  const qs = [];
+  const seen = new Set();
+  const hasWords = u.words && u.words.length >= 4;
+  const hasForms = u.forms && u.forms.length >= 2;
+  const hasPhrases = u.phrases && u.phrases.length >= 2;
+  const hasGrammar = u.grammar && u.grammar.length >= 2;
+
+  // 加权题型池：单词最多，拼写/词形/短语/语法均衡
+  const gens = [];
+  if (hasWords) { gens.push({ f: genWordCnEn, w: 3 }, { f: genWordEnCn, w: 3 }, { f: genSpell, w: 2 }); }
+  if (hasForms) gens.push({ f: genForm, w: 2 });
+  if (hasPhrases) gens.push({ f: genPhrase, w: 2 });
+  if (hasGrammar) gens.push({ f: genGrammar, w: 2 });
+  if (u.kind === 'exam') gens.push({ f: genDialogue, w: 1 });
+  if (!gens.length) gens.push({ f: genDialogue, w: 1 });
+
+  const pool = [];
+  gens.forEach(g => { for (let i = 0; i < g.w; i++) pool.push(g.f); });
+
+  const total = 10;
+  let guard = 0;
+  while (qs.length < total && guard < 500) {
+    guard++;
+    const idx = qs.length;
+    let q;
+    if (idx === 8 && u.kind === 'exam') q = genBoss();
+    else if (idx === 9 && u.kind === 'exam') q = genDialogue();
+    else q = pick(pool)(u);
+    if (!q || !q.options || q.options.indexOf(q.correct) < 0) continue;
+    // 去重：题干 + 答案相同视为重复
+    const key = stripTags(q.main) + '|' + q.correct;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    qs.push(q);
+  }
+  // 兜底：若去重后不足 10 题（题库太小），允许重复补足
+  while (qs.length < total) {
+    const q = pick(pool)(u);
+    if (q && q.options && q.options.indexOf(q.correct) >= 0) qs.push(q);
+    else break;
+  }
+  return qs;
+}
+
+/* ==================== 渲染 ==================== */
+function renderHome() {
+  $('#hdrTitle').textContent = '英语闯关 · 八年级上';
+  const ul = $('#unitList'); ul.innerHTML = '';
+  UNITS.forEach(u => {
+    const b = document.createElement('button');
+    b.className = 'unit-card';
+    b.innerHTML = '<div class="no">' + u.no + '</div>' +
+      '<div class="info"><div class="en">' + u.name + '</div><div class="cn">' + u.cn + '</div></div>' +
+      '<div class="meta">' + (u.words.length) + ' 词</div>';
+    b.onclick = () => { sfx('click'); startModule(u); };
+    ul.appendChild(b);
+  });
+  const sl = $('#specialList'); sl.innerHTML = '';
+  SPECIAL.forEach(u => {
+    const b = document.createElement('button');
+    b.className = 'unit-card ' + (u.kind === 'exam' ? 'exam' : 'special');
+    b.innerHTML = '<div class="no">' + (u.icon || '★') + '</div>' +
+      '<div class="info"><div class="en">' + u.name + '</div><div class="cn">' + u.cn + '</div></div>' +
+      '<div class="meta">' + (u.kind === 'exam' ? '10题' : (u.phrases ? u.phrases.length + '短语' : '')) + '</div>';
+    b.onclick = () => { sfx('click'); startModule(u); };
+    sl.appendChild(b);
+  });
+}
+function showPanel(id) {
+  $$('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+}
+
+let curModule = null;
+function startModule(u) {
+  curModule = u;
+  state.questions = buildQuestions(u);
+  if (!state.questions.length) { toast('题目生成失败'); return; }
+  state.qIndex = 0; state.correct = 0; state.locked = false; state.earn = 0;
+  $('#hdrTitle').textContent = u.name;
+  renderQuestion();
+  showPanel('panelPlay');
+  window.scrollTo(0, 0);
+}
+
+function renderQuestion() {
+  const q = state.questions[state.qIndex];
+  if (!q) return finish();
+  $('#qProg').textContent = (state.qIndex + 1) + ' / ' + state.questions.length;
+  $('#qBarFill').style.width = (state.qIndex * 100 / state.questions.length) + '%';
+  const tagEl = $('#qTag');
+  tagEl.textContent = q.tag || '练习';
+  tagEl.className = 'tag' + (q.boss ? ' boss' : '');
+  $('#qStem').innerHTML = q.main;
+  $('#qSub').innerHTML = q.sub || '';
+  const box = $('#qOpts'); box.innerHTML = '';
+  q.options.forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'opt'; b.textContent = opt;
+    b.onclick = () => answer(b, opt, q);
+    box.appendChild(b);
+  });
+  const exp = $('#qExp'); exp.className = 'exp'; exp.innerHTML = '';
+  $('#btnNext').style.display = 'none';
+  const sb = $('#speakBtn');
+  state.curSpeak = q.speakText || null;
+  sb.classList.toggle('show', !!q.speakText);
+  if (q.speakText) speak(q.speakText, 0.95);
+  state.locked = false;
+}
+
+function answer(btn, chosen, q) {
+  if (state.locked) return;
+  state.locked = true;
+  const ok = chosen === q.correct;
+  $$('#qOpts .opt').forEach(b => {
+    b.disabled = true;
+    if (b.textContent === q.correct) b.classList.add('ok');
+    else if (b === btn) b.classList.add('bad');
+  });
+  if (ok) {
+    state.correct++;
+    state.streak++;
+    const gain = (q.boss ? 20 : (curModule && curModule.kind === 'special' ? 10 : 5));
+    state.earn += gain;
+    addCoins(gain);
+    sfx('right');
+  } else {
+    state.streak = 0;
+    sfx('wrong');
+  }
+  $('#chipStreak').textContent = '🔥 ' + state.streak;
+  const exp = $('#qExp');
+  exp.className = 'exp show';
+  exp.innerHTML = (ok ? '✅ 答对了！' : '❌ 答错了，正确答案：<b>' + q.correct + '</b>') + '<br>' + (q.explain || '');
+  $('#btnNext').style.display = 'block';
+  // 答题后跟读：读完整单词/句子（不泄答案题型出题时已跳过朗读）
+  const after = q.answerSpeak || q.speakText;
+  if (after) setTimeout(() => speak(after, 0.85), 300);
+}
+
+$('#btnNext').onclick = () => {
+  sfx('click');
+  state.qIndex++;
+  if (state.qIndex >= state.questions.length) finish();
+  else renderQuestion();
+};
+$('#speakBtn').onclick = () => { if (state.curSpeak) speak(state.curSpeak, 0.8); };
+
+function finish() {
+  const total = state.questions.length;
+  const right = state.correct;
+  // 结算奖励
+  let bonus = right * 3;
+  if (right === total) bonus += 20;
+  state.earn += bonus;
+  addCoins(bonus);
+  if (right > state.best) { state.best = right; saveProgress(); }
+  $('#resIcon').textContent = right === total ? '🏆' : right >= total * 0.8 ? '🎉' : right >= total * 0.6 ? '💪' : '📚';
+  $('#resCorrect').textContent = right;
+  $('#resTotal').textContent = total;
+  $('#resSub').textContent = '+' + state.earn + ' 星币 · 正确率 ' + Math.round(right * 100 / total) + '% · 历史最佳 ' + state.best + '/' + total;
+  showPanel('panelResult');
+  if (right === total) sfx('win');
+  window.scrollTo(0, 0);
+}
+$('#btnAgain').onclick = () => { sfx('click'); if (curModule) startModule(curModule); };
+$('#btnHome').onclick = () => { sfx('click'); syncCoins(); renderHome(); showPanel('panelHome'); };
+$('#btnBack').onclick = () => {
+  sfx('click');
+  if (document.querySelector('#panelPlay.active') || document.querySelector('#panelResult.active')) {
+    syncCoins(); renderHome(); showPanel('panelHome');
+  }
+};
+
+/* ==================== 启动 ==================== */
+syncCoins();
+renderHome();
+/* 共享货币池实时同步 */
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncCoins(); });
+window.addEventListener('focus', syncCoins);
+window.addEventListener('storage', e => { if (e && e.key === COIN_KEY) syncCoins(); });
+</script>
+</body>
+</html>

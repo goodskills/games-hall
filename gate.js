@@ -26,7 +26,7 @@
      ② 游戏厅卡片链接统一改写为「按站点根计算」的绝对路径（线上根=/，本地子目录也正确）
   ------------------------------------------------------------ */
   var KNOWN_DIRS = ['ace-commander', 'math-word-game', 'mountain-run', 'xiaozhang-rpg',
-                    'memory-game', 'zuma-game', 'shifa-game', 'legend'];
+                    'memory-game', 'zuma-game', 'shifa-game', 'legend', 'english8-game'];
   (function selfHealPath() {
     try {
       var path = location.pathname;
