@@ -141,7 +141,7 @@
   <section class="panel active" id="panelHome">
     <div class="hero">
       <h1>英语闯关 · 八年级上</h1>
-      <p>广州初二上学期 · 单词 / 短语 / 语法 三线并进<br>每局 10 题 · 答对赚星币 · 语音跟读</p>
+      <p>广州初二上学期 · 单词 / 短语 / 语法 三线并进<br>8单元 272 词 + 64 短语 + 56 语法点<br>每局 10 题 · 答对赚星币 · 语音跟读</p>
     </div>
     <div class="sec-title">📚 课本单元（沪教牛津版 八上）</div>
     <div class="unit-grid" id="unitList"></div>
@@ -528,6 +528,118 @@ const UNITS = [
     ]
   }
 ];
+/* ============================================================
+   扩充词汇库（每单元再补 16 词 + 3 短语 + 2 语法点）
+   —— 初版每单元仅 18 个核心词，主人指出一学期词汇量明显偏少，此块补足至每单元 34 词
+   ============================================================ */
+const EXTRA = {
+  1: {
+    words: [['letter','信','let-ter'],['reply','回复','re-ply'],['receive','收到','re-ceive'],['article','文章','ar-ti-cle'],['journalist','记者','jour-nal-ist'],['weight','体重','weight'],['straight','直的','straight'],['shy','害羞的','shy'],['club','俱乐部','club'],['member','成员','mem-ber'],['chemistry','化学','chem-is-try'],['physics','物理','phys-ics'],['geography','地理','ge-og-ra-phy'],['history','历史','his-to-ry'],['term','学期','term'],['grade','年级','grade']],
+    phrases: [
+      { q: 'We are proud ___ our school.', a: 'of', distract: ['in','at','for'], cn: '为…自豪', exp: 'be proud <b>of</b> sth. 为某事物自豪。' },
+      { q: 'I heard ___ my penfriend last week.', a: 'from', distract: ['to','of','with'], cn: '收到…的来信', exp: 'hear <b>from</b> sb. 收到某人来信；hear of 听说。' },
+      { q: 'She often takes photos ___ her friends.', a: 'of', distract: ['for','to','with'], cn: '给…拍照', exp: 'take photos <b>of</b> sb. 给某人拍照。' }
+    ],
+    grammar: [
+      { q: 'This is ___ useful book. I read it every day.', a: 'a', distract: ['an','the','/'], tip: 'useful 读音以 j 开头', exp: 'useful 读音以辅音 /j/ 开头，用 <b>a</b>（虽然拼写是元音字母 u）。' },
+      { q: '___ name is Tom. He is my new classmate.', a: 'His', distract: ['He','Him','He\'s'], tip: '形容词性物主代词', exp: '修饰名词 name 用形容词性物主代词 <b>His</b>。' }
+    ]
+  },
+  2: {
+    words: [['wake','醒来','wake'],['brush','刷','brush'],['dress','穿衣','dress'],['leave','离开','leave'],['arrive','到达','ar-rive'],['break','休息','break'],['homework','家庭作业','home-work'],['housework','家务','house-work'],['free','空闲的','free'],['timetable','时间表','time-ta-ble'],['noon','中午','noon'],['evening','傍晚','eve-ning'],['midnight','午夜','mid-night'],['weekend','周末','week-end'],['sometimes','有时','some-times'],['until','直到','un-til']],
+    phrases: [
+      { q: 'I usually wake ___ at six thirty.', a: 'up', distract: ['off','on','out'], cn: '醒来', exp: 'wake <b>up</b> 醒来；get up 起床。' },
+      { q: 'He gets ___ quickly every morning.', a: 'dressed', distract: ['dress','dressing','dresses'], cn: '穿衣服', exp: 'get <b>dressed</b> 穿好衣服（固定搭配）。' },
+      { q: 'My mother is busy ___ the housework.', a: 'with', distract: ['in','on','for'], cn: '忙于', exp: 'be busy <b>with</b> sth. / be busy doing sth. 忙于某事。' }
+    ],
+    grammar: [
+      { q: 'She ___ goes to bed late. She is a night owl.', a: 'always', distract: ['never','seldom','hardly'], tip: '根据语境选频率副词', exp: 'night owl 夜猫子 → 总是很晚睡：<b>always</b>。频率副词放在实义动词前、be 动词后。' },
+      { q: 'It was raining ___ we arrived at school.', a: 'when', distract: ['while','because','so'], tip: 'when + 短暂动作', exp: 'arrived 是短暂动作，用 <b>when</b>；while 后接持续性动作（过去进行时）。' }
+    ]
+  },
+  3: {
+    words: [['click','点击','click'],['icon','图标','i-con'],['keyboard','键盘','key-board'],['screen','屏幕','screen'],['mouse','鼠标','mouse'],['printer','打印机','print-er'],['software','软件','soft-ware'],['network','网络','net-work'],['chat','聊天','chat'],['video','视频','vid-e-o'],['offline','离线的','off-line'],['safe','安全的','safe'],['delete','删除','de-lete'],['share','分享','share'],['comment','评论','com-ment'],['notice','注意到','no-tice']],
+    phrases: [
+      { q: 'You can look ___ new words in the dictionary.', a: 'up', distract: ['for','at','after'], cn: '查阅', exp: 'look <b>up</b> 查阅（代词放中间：look it up）。' },
+      { q: 'Many students depend ___ the Internet for study.', a: 'on', distract: ['in','at','for'], cn: '依赖', exp: 'depend <b>on</b> sth. 依赖某事物。' },
+      { q: 'Click ___ the icon to open the file.', a: 'on', distract: ['at','in','to'], cn: '点击', exp: 'click <b>on</b> sth. 点击某物。' }
+    ],
+    grammar: [
+      { q: 'You had better ___ (not click) on strange links.', a: 'not click', distract: ['not to click','don\'t click','not clicking'], tip: 'had better not do', exp: 'had better <b>not do</b> sth. 最好不要做某事。' },
+      { q: 'The website ___ (visit) by thousands of people every day.', a: 'is visited', distract: ['visits','visited','is visiting'], tip: '一般现在时被动', exp: 'every day + 被动：<b>is visited</b>。' }
+    ]
+  },
+  4: {
+    words: [['create','创造','cre-ate'],['creative','有创造力的','cre-a-tive'],['design','设计','de-sign'],['experiment','实验','ex-per-i-ment'],['practical','实用的','prac-ti-cal'],['device','装置','de-vice'],['technology','技术','tech-nol-o-gy'],['science','科学','sci-ence'],['scientist','科学家','sci-en-tist'],['wheel','轮子','wheel'],['steam','蒸汽','steam'],['engine','发动机','en-gine'],['railway','铁路','rail-way'],['telephone','电话','tel-e-phone'],['camera','照相机','cam-er-a'],['robot','机器人','ro-bot']],
+    phrases: [
+      { q: 'This bridge is made ___ stone.', a: 'of', distract: ['from','in','by'], cn: '由…制成（看得出材料）', exp: 'be made <b>of</b> + 看得出的材料；be made from + 看不出（如 paper from wood）。' },
+      { q: 'Guangzhou is famous ___ delicious food.', a: 'for', distract: ['as','of','in'], cn: '因…闻名', exp: 'be famous <b>for</b> sth. 因某事物闻名；be famous as 作为…闻名。' },
+      { q: 'The sports meeting will take ___ next week.', a: 'place', distract: ['part','off','on'], cn: '发生；举行', exp: 'take <b>place</b> 发生/举行（无被动）。' }
+    ],
+    grammar: [
+      { q: 'The Great Wall ___ (build) thousands of years ago.', a: 'was built', distract: ['built','is built','was building'], tip: '过去被动', exp: '<b>was built</b>（be + 过去分词）。' },
+      { q: 'This machine is used ___ (cut) paper.', a: 'to cut', distract: ['cut','cutting','cuts'], tip: 'be used to do', exp: 'be used <b>to do</b> sth. 被用于做某事（注意区别于 be used to doing 习惯于）。' }
+    ]
+  },
+  5: {
+    words: [['opportunity','机会','op-por-tu-ni-ty'],['program','项目；节目','pro-gram'],['participate','参与','par-tic-i-pate'],['teamwork','团队合作','team-work'],['share','分享','share'],['respect','尊重','re-spect'],['difference','差异','dif-fer-ence'],['similar','相似的','sim-i-lar'],['scholarship','奖学金','schol-ar-ship'],['host','主人；寄宿','host'],['guest','客人','guest'],['manners','礼仪','man-ners'],['polite','有礼貌的','po-lite'],['behaviour','行为','be-hav-iour'],['greeting','问候','greet-ing'],['celebrate','庆祝','cel-e-brate']],
+    phrases: [
+      { q: 'I am looking forward ___ hearing from you.', a: 'to', distract: ['for','at','in'], cn: '期待', exp: 'look forward <b>to</b> doing sth. 期待做某事（to 是介词）。' },
+      { q: 'She has got used ___ the life in London.', a: 'to', distract: ['with','for','in'], cn: '习惯于', exp: 'get used <b>to</b> sth./doing 习惯于。' },
+      { q: 'You have made great progress ___ English.', a: 'in', distract: ['at','on','for'], cn: '在…方面取得进步', exp: 'make progress <b>in</b> sth. 在某方面取得进步。' }
+    ],
+    grammar: [
+      { q: 'It was ___ a wonderful trip that we all enjoyed it.', a: 'such', distract: ['so','very','too'], tip: 'such + a/an + adj. + n.', exp: 'such + a + 形容词 + 名词；so + 形容词/副词（so wonderful a trip 也可，但此处用 <b>such</b>）。' },
+      { q: 'He speaks ___ quickly that I can\'t follow him.', a: 'so', distract: ['such','very','too'], tip: 'so + 副词', exp: 'so + 副词 quickl<b>y</b> + that 从句：<b>so</b> quickly that...。' }
+    ]
+  },
+  6: {
+    words: [['soldier','士兵','sol-dier'],['war','战争','war'],['peace','和平','peace'],['capture','攻占','cap-ture'],['attack','攻击','at-tack'],['defend','保卫','de-fend'],['punish','惩罚','pun-ish'],['reward','奖励','re-ward'],['promise','承诺','prom-ise'],['magic','魔法','mag-ic'],['monster','怪物','mon-ster'],['prince','王子','prince'],['queen','女王','queen'],['castle','城堡','cas-tle'],['sword','剑','sword'],['arrow','箭','ar-row']],
+    phrases: [
+      { q: '___ the end, the hero won the battle.', a: 'In', distract: ['At','On','For'], cn: '最后', exp: 'in the end 最后（= finally）；at the end of 在…末尾。' },
+      { q: '___ upon a time, there was a brave king.', a: 'Once', distract: ['One','First','Long'], cn: '从前', exp: 'once upon a time 从前（讲故事开头）。' },
+      { q: 'They fought ___ the enemies bravely.', a: 'against', distract: ['with','to','for'], cn: '与…作斗争', exp: 'fight <b>against</b> 与…作斗争；fight for 为…而战。' }
+    ],
+    grammar: [
+      { q: 'When I got home, my mother ___ (cook) dinner.', a: 'was cooking', distract: ['cooked','cooks','has cooked'], tip: 'when 从句过去时 + 主句过去进行', exp: 'got home 时"正在做饭"：<b>was cooking</b>。' },
+      { q: 'The story ___ (tell) by my grandma when I was young.', a: 'was told', distract: ['told','is told','tells'], tip: '过去被动', exp: '故事"被讲述"（过去）：<b>was told</b>。' }
+    ]
+  },
+  7: {
+    words: [['attention','注意力','at-ten-tion'],['focus','集中','fo-cus'],['notice','注意到','no-tice'],['recognize','认出','rec-og-nize'],['familiar','熟悉的','fa-mil-iar'],['practice','练习','prac-tice'],['exercise','锻炼；练习','ex-er-cise'],['note','笔记','note'],['keyword','关键词','key-word'],['summary','总结','sum-ma-ry'],['recall','回忆','re-call'],['forgetful','健忘的','for-get-ful'],['mental','精神的','men-tal'],['brain','大脑','brain'],['tip','提示','tip'],['trick','窍门','trick']],
+    phrases: [
+      { q: 'Please pay attention ___ the blackboard.', a: 'to', distract: ['at','on','in'], cn: '注意', exp: 'pay attention <b>to</b> sth. 注意某事物。' },
+      { q: 'He came up ___ a good idea to remember words.', a: 'with', distract: ['to','for','of'], cn: '想出', exp: 'come up <b>with</b> sth. 想出（主意）。' },
+      { q: 'Please keep it ___ mind: practice makes perfect.', a: 'in', distract: ['on','at','to'], cn: '记住', exp: 'keep sth. <b>in</b> mind 记住某事。' }
+    ],
+    grammar: [
+      { q: '___ order to remember new words, he reads them aloud.', a: 'In', distract: ['On','At','For'], tip: 'in order to', exp: 'in order <b>to</b> do sth. 为了做某事。' },
+      { q: 'The teacher asked us ___ (review) the lessons every day.', a: 'to review', distract: ['review','reviewing','reviewed'], tip: 'ask sb. to do', exp: 'ask sb. <b>to do</b> sth. 要求某人做某事。' }
+    ]
+  },
+  8: {
+    words: [['contest','比赛','con-test'],['prize','奖品','prize'],['award','奖项','a-ward'],['ceremony','典礼','cer-e-mo-ny'],['celebrate','庆祝','cel-e-brate'],['speech','演讲','speech'],['debate','辩论','de-bate'],['drama','戏剧','dra-ma'],['rehearse','排练','re-hearse'],['applause','掌声','ap-plause'],['judge','评委','judge'],['host','主持','host'],['guest','嘉宾','guest'],['exciting','令人兴奋的','ex-cit-ing'],['boring','无聊的','bor-ing'],['confidently','自信地','con-fi-dent-ly']],
+    phrases: [
+      { q: 'She will give a speech ___ the English Week.', a: 'at', distract: ['in','on','to'], cn: '在…期间', exp: 'at the English Week 在英语周期间（活动用 at）。' },
+      { q: 'Our class put ___ a wonderful drama.', a: 'on', distract: ['off','in','up'], cn: '上演', exp: 'put <b>on</b> 上演（戏剧）；put off 推迟。' },
+      { q: 'He won the first prize ___ the speech contest.', a: 'in', distract: ['on','at','for'], cn: '在…比赛中获奖', exp: 'win a prize <b>in</b> the contest 在比赛中获奖。' }
+    ],
+    grammar: [
+      { q: '___ not join the English club? It\'s fun!', a: 'Why', distract: ['How','What','When'], tip: 'Why not do...?', exp: '提建议：<b>Why not</b> do sth.? = Why don\'t you do sth.?。' },
+      { q: 'How about ___ (sing) an English song together?', a: 'singing', distract: ['sing','to sing','sang'], tip: 'How about + doing', exp: 'How about <b>doing</b> sth.? 做某事怎么样？' }
+    ]
+  }
+};
+/* 合并扩充数据进各单元 */
+Object.keys(EXTRA).forEach(k => {
+  const u = UNITS.find(x => String(x.no) === k);
+  if (!u) return;
+  const e = EXTRA[k];
+  if (e.words) u.words = (u.words || []).concat(e.words.map(t => ({ w: t[0], cn: t[1], syl: t[2] })));
+  if (e.phrases) u.phrases = (u.phrases || []).concat(e.phrases);
+  if (e.grammar) u.grammar = (u.grammar || []).concat(e.grammar);
+});
+
 /* 全单元汇总（供专项/真题模块复用） */
 const ALL_WORDS = UNITS.reduce((a, u) => a.concat(u.words || []), []);
 const ALL_PHRASES = UNITS.reduce((a, u) => a.concat(u.phrases || []), []);
